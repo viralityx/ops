@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ViralityX — SaaS Command Center</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a26;--bg4:#22222f;
+  --border:#2a2a3a;--text:#e8e8f0;--text2:#9999aa;--text3:#666678;
+  --accent:#6c5ce7;--accent2:#a855f7;
+  --green:#00d68f;--green-bg:rgba(0,214,143,0.1);--green-border:rgba(0,214,143,0.25);
+  --yellow:#ffc107;--yellow-bg:rgba(255,193,7,0.1);--yellow-border:rgba(255,193,7,0.25);
+  --red:#ff6b6b;--red-bg:rgba(255,107,107,0.1);--red-border:rgba(255,107,107,0.25);
+  --blue:#4dabf7;--blue-bg:rgba(77,171,247,0.1);--blue-border:rgba(77,171,247,0.25);
+  --purple:#a855f7;--purple-bg:rgba(168,85,247,0.1);--purple-border:rgba(168,85,247,0.25);
+  --orange:#ff922b;--orange-bg:rgba(255,146,43,0.1);--orange-border:rgba(255,146,43,0.25);
+  --gold:#ffd700;--gold-bg:rgba(255,215,0,0.08);--gold-border:rgba(255,215,0,0.2);
+  --sage:#8ba374;--sage-bg:rgba(139,163,116,0.1);--sage-border:rgba(139,163,116,0.25);
+  --radius:12px;--radius-sm:8px;
+}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+/* HEADER */
+.header{background:linear-gradient(135deg,#0f0f1a 0%,#1a1030 50%,#0f1a2e 100%);border-bottom:1px solid var(--border);padding:28px 40px;position:sticky;top:0;z-index:100}
+.header-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo-area{display:flex;align-items:center;gap:16px}
+.logo-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:white}
+.logo-text h1{font-size:22px;font-weight:800;letter-spacing:-0.5px}
+.logo-text p{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.header-stats{display:flex;gap:20px}
+.header-stat{text-align:center;padding:6px 16px;background:rgba(255,255,255,0.04);border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,0.06)}
+.header-stat .num{font-size:20px;font-weight:800}
+.header-stat .label{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.stat-green .num{color:var(--green)}.stat-yellow .num{color:var(--yellow)}.stat-blue .num{color:var(--blue)}.stat-purple .num{color:var(--purple)}.stat-gold .num{color:var(--gold)}.stat-sage .num{color:var(--sage)}
+/* NAV */
+.nav-tabs{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 40px;position:sticky;top:104px;z-index:99}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;gap:0;overflow-x:auto}
+.nav-tab{padding:14px 22px;font-size:13px;font-weight:600;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;user-select:none}
+.nav-tab:hover{color:var(--text2);background:rgba(255,255,255,0.02)}
+.nav-tab.active{color:var(--accent2);border-bottom-color:var(--accent2)}
+.nav-tab .tn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,0.06);font-size:10px;margin-right:8px;font-weight:700}
+.nav-tab.active .tn{background:var(--accent);color:white}
+/* MAIN */
+.main{max-width:1400px;margin:0 auto;padding:32px 40px 80px}
+.tab-content{display:none}.tab-content.active{display:block}
+.sh{margin-bottom:24px;display:flex;align-items:flex-end;justify-content:space-between}
+.sh h2{font-size:20px;font-weight:700;letter-spacing:-0.3px}
+.sh p{font-size:13px;color:var(--text2);margin-top:4px}
+.sh-sub{font-size:12px;color:var(--text3);background:var(--bg3);padding:6px 14px;border-radius:20px;border:1px solid var(--border)}
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:0.3px;white-space:nowrap}
+.badge-green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.badge-yellow{background:var(--yellow-bg);color:var(--yellow);border:1px solid var(--yellow-border)}
+.badge-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+.badge-blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+.badge-purple{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-border)}
+.badge-orange{background:var(--orange-bg);color:var(--orange);border:1px solid var(--orange-border)}
+.badge-gold{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-border)}
+.badge-sage{background:var(--sage-bg);color:var(--sage);border:1px solid var(--sage-border)}
+.badge-gray{background:rgba(255,255,255,0.05);color:var(--text3);border:1px solid var(--border)}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.dot-green{background:var(--green)}.dot-yellow{background:var(--yellow)}.dot-red{background:var(--red)}.dot-blue{background:var(--blue)}.dot-purple{background:var(--purple)}.dot-sage{background:var(--sage)}
+/* TIER CARDS */
+.tier-section{margin-bottom:40px}
+.tier-header{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tier-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#000}
+.tier-header h3{font-size:17px;font-weight:700}
+.tier-header .tier-desc{font-size:12px;color:var(--text2);margin-top:2px}
+.product-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.product-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;position:relative}
+.product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.pc-gold::before{background:linear-gradient(90deg,#ffd700,#ff8c00)}
+.pc-green::before{background:linear-gradient(90deg,var(--green),#00b894)}
+.pc-blue::before{background:linear-gradient(90deg,var(--blue),#6c5ce7)}
+.pc-purple::before{background:linear-gradient(90deg,var(--purple),#e040fb)}
+.pc-orange::before{background:linear-gradient(90deg,var(--orange),#ff6b6b)}
+.pc-sage::before{background:linear-gradient(90deg,var(--sage),#5d8c52)}
+.pc-top{padding:24px 24px 16px}
+.pc-top h4{font-size:16px;font-weight:700;margin-bottom:4px}
+.pc-tagline{font-size:12px;color:var(--accent2);font-weight:500;margin-bottom:14px}
+.pc-desc{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:16px}
+.pc-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc-meta-item{background:var(--bg3);border-radius:var(--radius-sm);padding:10px 12px}
+.pc-meta-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:2px}
+.pc-meta-val{font-size:14px;font-weight:700}
+.pc-bottom{padding:16px 24px;border-top:1px solid var(--border);background:var(--bg3)}
+.pc-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:12px}
+.pc-row-label{color:var(--text3)}.pc-row-val{font-weight:600}
+.pc-status{padding:14px 24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.pc-next{font-size:11px;color:var(--text2);flex:1}
+.pc-next strong{color:var(--text)}
+/* MOAT SECTION */
+.moat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:32px}
+.moat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden}
+.moat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.moat-num{font-size:48px;font-weight:900;color:rgba(255,255,255,0.04);position:absolute;top:8px;right:16px}
+.moat-card h4{font-size:14px;font-weight:700;margin-bottom:8px}
+.moat-card p{font-size:12px;color:var(--text2);line-height:1.7}
+/* NICHE CARDS */
+.niche-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:24px}
+.niche-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.nc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.nc-header h4{font-size:14px;font-weight:700}
+.nc-scores{display:flex;gap:12px;margin-bottom:14px}
+.nc-score{flex:1;background:var(--bg3);border-radius:var(--radius-sm);padding:10px;text-align:center}
+.nc-score .nc-label{font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-bottom:2px}
+.nc-score .nc-val{font-size:20px;font-weight:800}
+.nc-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:11px}
+.nc-bar-label{width:85px;color:var(--text2);text-align:right}
+.nc-bar{flex:1;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden}
+.nc-bar-fill{height:100%;border-radius:3px}
+.nc-bar-val{width:16px;font-weight:700;font-size:11px}
+.nc-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin:10px 0 6px}
+/* ROADMAP */
+.roadmap{position:relative;padding-left:32px;margin-bottom:32px}
+.roadmap::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:2px;background:var(--border)}
+.rm-item{position:relative;margin-bottom:24px}
+.rm-dot{position:absolute;left:-32px;top:4px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#000;z-index:2}
+.rm-item h4{font-size:14px;font-weight:700;margin-bottom:4px}
+.rm-item .rm-time{font-size:11px;color:var(--accent2);font-weight:600;margin-bottom:6px}
+.rm-item p{font-size:12px;color:var(--text2);line-height:1.6}
+.rm-tasks{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.rm-task{font-size:10px;padding:4px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text2)}
+/* BUNDLE */
+.bundle-card{background:linear-gradient(135deg,rgba(108,92,231,0.1),rgba(168,85,247,0.1));border:1px solid rgba(168,85,247,0.25);border-radius:var(--radius);padding:32px;margin-bottom:32px;text-align:center}
+.bundle-card h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.bundle-card .bundle-price{font-size:40px;font-weight:900;color:var(--accent2);margin-bottom:4px}
+.bundle-card .bundle-sub{font-size:13px;color:var(--text2);margin-bottom:20px}
+.bundle-items{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.bundle-item{background:var(--bg3);border-radius:var(--radius-sm);padding:12px 20px;font-size:12px;font-weight:600;border:1px solid var(--border)}
+.bundle-item .bi-price{color:var(--text3);font-weight:400;margin-left:6px}
+/* CLIENT PROOF */
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.proof-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.proof-card-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.proof-avatar{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:white}
+.proof-card-header h4{font-size:13px;font-weight:700}
+.proof-card-header .proof-biz{font-size:11px;color:var(--text3)}
+.proof-card p{font-size:12px;color:var(--text2);line-height:1.6}
+.proof-saas{margin-top:10px;background:var(--blue-bg);border:1px solid var(--blue-border);border-radius:var(--radius-sm);padding:8px 12px;font-size:11px;color:var(--blue);font-weight:600}
+/* LEGEND */
+.legend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px;background:var(--bg3);border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:20px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+.legend-dot{width:10px;height:10px;border-radius:3px}
+/* RESPONSIVE */
+@media(max-width:900px){
+  .header{padding:20px}.main{padding:20px}.nav-tabs{padding:0 20px}
+  .product-cards,.moat-grid{grid-template-columns:1fr}
+  .header-stats{display:none}.bundle-items{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-icon">VX</div>
+      <div class="logo-text"><h1>SaaS Command Center</h1><p>ViralityX &middot; Newport Beach, CA</p></div>
+    </div>
+    <div class="header-stats">
+      <div class="header-stat stat-gold"><div class="num">6</div><div class="label">Products</div></div>
+      <div class="header-stat stat-green"><div class="num">4</div><div class="label">Tiers</div></div>
+      <div class="header-stat stat-purple"><div class="num">$497</div><div class="label">Bundle Price</div></div>
+      <div class="header-stat stat-blue"><div class="num">OC</div><div class="label">Home Market</div></div>
+    </div>
+  </div>
+</div>
+<!-- NAV -->
+<div class="nav-tabs">
+  <div class="nav-inner">
+    <div class="nav-tab active" onclick="switchTab('products')"><span class="tn">1</span>Product Portfolio</div>
+    <div class="nav-tab" onclick="switchTab('moat')"><span class="tn">2</span>Marketing Moat</div>
+    <div class="nav-tab" onclick="switchTab('niches')"><span class="tn">3</span>Niche Scoring</div>
+    <div class="nav-tab" onclick="switchTab('roadmap')"><span class="tn">4</span>Roadmap</div>
+    <div class="nav-tab" onclick="switchTab('proof')"><span class="tn">5</span>Client Proof</div>
+  </div>
+</div>
+<div class="main">
+<!-- ===== TAB 1: PRODUCT PORTFOLIO ===== -->
+<div id="products" class="tab-content active">
+  <div class="sh">
+    <div><h2>Product Portfolio</h2><p>6 products. 4 tiers. Agency funds R&D. Marketing is the moat.</p></div>
+    <div class="sh-sub">Updated April 21, 2026 · v2</div>
+  </div>
+  <!-- BUNDLE -->
+  <div class="bundle-card">
+    <h3>The AI Front Office</h3>
+    <div class="bundle-price">$497/mo</div>
+    <div class="bundle-sub">All 4 core products bundled. The full system that runs a business owner's front office on autopilot.</div>
+    <div class="bundle-items">
+      <div class="bundle-item">Revenue Recovery<span class="bi-price">$197</span></div>
+      <div class="bundle-item">Profit Pulse<span class="bi-price">$147</span></div>
+      <div class="bundle-item">Review Engine<span class="bi-price">$97</span></div>
+      <div class="bundle-item">Speed-to-Lead<span class="bi-price">$97</span></div>
+    </div>
+  </div>
+  <!-- TIER 1: PREMIUM -->
+  <div class="tier-section">
+    <div class="tier-header">
+      <div class="tier-icon" style="background:linear-gradient(135deg,var(--gold),#ff8c00)">T1</div>
+      <div>
+        <h3>Tier 1 — Premium SaaS</h3>
+        <div class="tier-desc">Highest value. Hardest to replicate. Build alongside agency work.</div>
+      </div>
+    </div>
+    <div class="product-cards">
+      <!-- Revenue Recovery -->
+      <div class="product-card pc-gold">
+        <div class="pc-top">
+          <h4>AI Revenue Recovery Agent</h4>
+          <div class="pc-tagline">Find and reactivate the money already in their database</div>
+          <div class="pc-desc">Plugs into their existing CRM/customer list, identifies every lapsed and overdue customer, and runs intelligent AI-driven reactivation campaigns. The pitch: "We found $47K sitting in your dead contacts."</div>
+          <div class="pc-meta">
+            <div class="pc-meta-item"><div class="pc-meta-label">Price</div><div class="pc-meta-val" style="color:var(--green)">$197-297/mo</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Alt Model</div><div class="pc-meta-val" style="color:var(--gold)">10% of recovered $</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Build Time</div><div class="pc-meta-val">3-4 weeks</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Differentiation</div><div class="pc-meta-val" style="color:var(--green)">High</div></div>
+          </div>
+        </div>
+        <div class="pc-bottom">
+          <div class="pc-row"><span class="pc-row-label">Tech Stack</span><span class="pc-row-val">GHL + Nikki custom code</span></div>
+          <div class="pc-row"><span class="pc-row-label">Works for</span><span class="pc-row-val">Every niche with repeat customers</span></div>
+          <div class="pc-row"><span class="pc-row-label">Moat</span><span class="pc-row-val">Outcome-based pricing (nobody else does this)</span></div>
+          <div class="pc-row"><span class="pc-row-label">ROI Pitch</span><span class="pc-row-val">"We turn your dead list into revenue"</span></div>
+        </div>
+        <div class="pc-status">
+          <div class="pc-next"><strong>Next:</strong> Define reactivation logic + build segmentation engine</div>
+          <span class="badge badge-yellow"><span class="dot dot-yellow"></span>To Build</span>
+        </div>
+      </div>
+      <!-- Profit Pulse -->
+      <div class="product-card pc-gold">
+        <div class="pc-top">
+          <h4>AI Profit Pulse</h4>
+          <div class="pc-tagline">Weekly business intelligence — what happened, what's coming, what to do</div>
+          <div class="pc-desc">Connects to GBP, CRM, review platforms. Every Monday, sends the owner a clear report with actionable insights. "You had 3 empty slots Tuesday. Here are 8 overdue customers to fill them." Not charts — actions.</div>
+          <div class="pc-meta">
+            <div class="pc-meta-item"><div class="pc-meta-label">Price</div><div class="pc-meta-val" style="color:var(--green)">$97-147/mo</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Model</div><div class="pc-meta-val">Flat monthly</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Build Time</div><div class="pc-meta-val">4-5 weeks</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Differentiation</div><div class="pc-meta-val" style="color:var(--green)">High</div></div>
+          </div>
+        </div>
+        <div class="pc-bottom">
+          <div class="pc-row"><span class="pc-row-label">Tech Stack</span><span class="pc-row-val">Custom app + API integrations</span></div>
+          <div class="pc-row"><span class="pc-row-label">Works for</span><span class="pc-row-val">Any local business with appointments</span></div>
+          <div class="pc-row"><span class="pc-row-label">Moat</span><span class="pc-row-val">Intelligence layer — nobody does this for SMBs</span></div>
+          <div class="pc-row"><span class="pc-row-label">ROI Pitch</span><span class="pc-row-val">"Know your numbers without learning dashboards"</span></div>
+        </div>
+        <div class="pc-status">
+          <div class="pc-next"><strong>Next:</strong> Define data sources + report template + build MVP</div>
+          <span class="badge badge-yellow"><span class="dot dot-yellow"></span>To Build</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- TIER 2: QUICK-SHIP -->
+  <div class="tier-section">
+    <div class="tier-header">
+      <div class="tier-icon" style="background:linear-gradient(135deg,var(--green),#00b894)">T2</div>
+      <div>
+        <h3>Tier 2 — Quick-Ship SaaS</h3>
+        <div class="tier-desc">Fast to build. Commoditized features. Win through marketing and positioning, not tech.</div>
+      </div>
+    </div>
+    <div class="product-cards">
+      <!-- Review Engine -->
+      <div class="product-card pc-green">
+        <div class="pc-top">
+          <h4>AI Review Engine</h4>
+          <div class="pc-tagline">Get more 5-star Google reviews automatically</div>
+          <div class="pc-desc">After service, AI texts the customer. Happy? Routes to Google review. Unhappy? Routes to owner privately. Follows up if no response. Weekly report. The pitch: "10+ new 5-star reviews per month, hands-free."</div>
+          <div class="pc-meta">
+            <div class="pc-meta-item"><div class="pc-meta-label">Price</div><div class="pc-meta-val" style="color:var(--green)">$97-147/mo</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Model</div><div class="pc-meta-val">Flat monthly</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Build Time</div><div class="pc-meta-val" style="color:var(--green)">1-2 weeks</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Differentiation</div><div class="pc-meta-val" style="color:var(--red)">Low (marketing is moat)</div></div>
+          </div>
+        </div>
+        <div class="pc-bottom">
+          <div class="pc-row"><span class="pc-row-label">Tech Stack</span><span class="pc-row-val">GHL automations + GBP integration</span></div>
+          <div class="pc-row"><span class="pc-row-label">Works for</span><span class="pc-row-val">Every local business</span></div>
+          <div class="pc-row"><span class="pc-row-label">Moat</span><span class="pc-row-val">Pitch, branding, niche wrapping</span></div>
+          <div class="pc-row"><span class="pc-row-label">ROI Pitch</span><span class="pc-row-val">"4.2 stars → 4.8 stars = 30% more calls"</span></div>
+        </div>
+        <div class="pc-status">
+          <div class="pc-next"><strong>Next:</strong> Build SMS flow + GBP routing + landing page</div>
+          <span class="badge badge-green"><span class="dot dot-green"></span>Ready to Ship</span>
+        </div>
+      </div>
+      <!-- Missed Call -->
+      <div class="product-card pc-green">
+        <div class="pc-top">
+          <h4>AI Speed-to-Lead</h4>
+          <div class="pc-tagline">Never lose a lead to voicemail again</div>
+          <div class="pc-desc">Missed call? AI texts within 5 seconds — not a generic template, a smart conversation that qualifies and books. Monitors calls, forms, DMs. The stat: responding in under 5 min = 100x more likely to close.</div>
+          <div class="pc-meta">
+            <div class="pc-meta-item"><div class="pc-meta-label">Price</div><div class="pc-meta-val" style="color:var(--green)">$97-147/mo</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Model</div><div class="pc-meta-val">Flat monthly</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Build Time</div><div class="pc-meta-val" style="color:var(--green)">2 weeks</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Differentiation</div><div class="pc-meta-val" style="color:var(--yellow)">Medium (AI convo layer)</div></div>
+          </div>
+        </div>
+        <div class="pc-bottom">
+          <div class="pc-row"><span class="pc-row-label">Tech Stack</span><span class="pc-row-val">GHL + AI conversation layer</span></div>
+          <div class="pc-row"><span class="pc-row-label">Works for</span><span class="pc-row-val">Every local business that gets calls</span></div>
+          <div class="pc-row"><span class="pc-row-label">Moat</span><span class="pc-row-val">AI qualifier, not just auto-text</span></div>
+          <div class="pc-row"><span class="pc-row-label">ROI Pitch</span><span class="pc-row-val">"You missed 23 calls last month = $11.5K lost"</span></div>
+        </div>
+        <div class="pc-status">
+          <div class="pc-next"><strong>Next:</strong> Build AI convo flows per niche + multi-channel intake</div>
+          <span class="badge badge-green"><span class="dot dot-green"></span>Ready to Ship</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- TIER 3: LONG-TERM -->
+  <div class="tier-section">
+    <div class="tier-header">
+      <div class="tier-icon" style="background:linear-gradient(135deg,var(--purple),#e040fb)">T3</div>
+      <div>
+        <h3>Tier 3 — Long-Term Build</h3>
+        <div class="tier-desc">Genuinely differentiated. Nobody else is doing this for SMBs. Needs development time.</div>
+      </div>
+    </div>
+    <div class="product-cards" style="grid-template-columns:1fr">
+      <!-- Competitor Intelligence -->
+      <div class="product-card pc-purple">
+        <div class="pc-top">
+          <h4>Competitor Intelligence</h4>
+          <div class="pc-tagline">See exactly what your competitors are doing and beat them every week</div>
+          <div class="pc-desc">Monitors competitors' Google reviews, ad activity, keyword rankings, social presence. Sends weekly intelligence report. Not just data — actionable recommendations with one-tap execution. "Your competitor got 8 reviews this week. You got 2. Want me to run a campaign?" Business owners are obsessed with competitors. This feeds that obsession and monetizes it.</div>
+          <div class="pc-meta">
+            <div class="pc-meta-item"><div class="pc-meta-label">Price</div><div class="pc-meta-val" style="color:var(--green)">$197-297/mo</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Model</div><div class="pc-meta-val">Flat monthly</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Build Time</div><div class="pc-meta-val" style="color:var(--orange)">8-12 weeks</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Differentiation</div><div class="pc-meta-val" style="color:var(--green)">Very High</div></div>
+          </div>
+        </div>
+        <div class="pc-bottom">
+          <div class="pc-row"><span class="pc-row-label">Tech Stack</span><span class="pc-row-val">Custom web app + public data APIs + AI analysis</span></div>
+          <div class="pc-row"><span class="pc-row-label">Works for</span><span class="pc-row-val">Any local business with competitors</span></div>
+          <div class="pc-row"><span class="pc-row-label">Moat</span><span class="pc-row-val">Real moat — data intelligence, not automation</span></div>
+          <div class="pc-row"><span class="pc-row-label">ROI Pitch</span><span class="pc-row-val">"Know what your competitors are doing before they do"</span></div>
+        </div>
+        <div class="pc-status">
+          <div class="pc-next"><strong>Next:</strong> Define data sources (GBP, Google Ads Transparency, review APIs). Nikki builds 20% time.</div>
+          <span class="badge badge-purple"><span class="dot dot-purple"></span>In Development</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- TIER 4: BACKLOG -->
+  <div class="tier-section">
+    <div class="tier-header">
+      <div class="tier-icon" style="background:linear-gradient(135deg,var(--sage),#5d8c52)">T4</div>
+      <div>
+        <h3>Tier 4 — Backlog · Agency-Vertical SaaS</h3>
+        <div class="tier-desc">Not Phase 1-3. Top-scoring backlog candidate (33/35). Revisit post ViralityX partner program dogfooding — August 2026.</div>
+      </div>
+    </div>
+    <div class="product-cards" style="grid-template-columns:1fr">
+      <!-- Agency Partner Program SaaS -->
+      <div class="product-card pc-sage">
+        <div class="pc-top">
+          <h4>Agency Partner Program SaaS</h4>
+          <div class="pc-tagline">The infrastructure every agency needs but tracks in spreadsheets</div>
+          <div class="pc-desc">Productized version of ViralityX's own internal partner program. 40/50 commission engine, MRR sunset ladder (24→36→10%), attribution tracking, 90-day clawback, Stripe-payable commission calc, unified partner pipeline. Classic eat-your-own-cooking flow — the internal build IS the MVP once it has login + multi-tenancy. Emerged from 2026-04-22 Tyler Sherman conversation; scored significantly higher than Tyler's creator-marketplace pitch (20/35).</div>
+          <div class="pc-meta">
+            <div class="pc-meta-item"><div class="pc-meta-label">Price</div><div class="pc-meta-val" style="color:var(--green)">$99-499/mo tiered</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">7-Signal Score</div><div class="pc-meta-val" style="color:var(--green)">33/35 · Graduate</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Build Time</div><div class="pc-meta-val">4-6 wk (post-dogfood)</div></div>
+            <div class="pc-meta-item"><div class="pc-meta-label">Differentiation</div><div class="pc-meta-val" style="color:var(--green)">High · Agency-specific</div></div>
+          </div>
+        </div>
+        <div class="pc-bottom">
+          <div class="pc-row"><span class="pc-row-label">Tech Stack</span><span class="pc-row-val">ViralityX GHL Partner Tracker + login + multi-tenancy + Stripe</span></div>
+          <div class="pc-row"><span class="pc-row-label">Works for</span><span class="pc-row-val">Every agency with referral partners (every agency)</span></div>
+          <div class="pc-row"><span class="pc-row-label">Moat</span><span class="pc-row-val">Dogfooding case study + agency-native feature set</span></div>
+          <div class="pc-row"><span class="pc-row-label">ROI Pitch</span><span class="pc-row-val">"Recover $X in un-attributed commission. Stop flying blind on partners."</span></div>
+        </div>
+        <div class="pc-status">
+          <div class="pc-next"><strong>Prerequisite:</strong> 90 days of internal ViralityX partner program live usage (commissions paid, disputes handled, edge cases surfaced) before productization</div>
+          <span class="badge badge-sage"><span class="dot dot-sage"></span>Backlog · Revisit Aug 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ===== TAB 2: MARKETING MOAT ===== -->
+<div id="moat" class="tab-content">
+  <div class="sh">
+    <div><h2>The Marketing Moat</h2><p>Tech is commodity. The moat is trust, positioning, distribution, and niche authority.</p></div>
+  </div>
+  <div class="moat-grid">
+    <div class="moat-card">
+      <div class="moat-num">01</div>
+      <h4>Sell Outcomes, Not Software</h4>
+      <p>Never pitch features. Pitch guarantees. "We'll generate $10K in recovered revenue in 90 days" beats "AI-powered SMS automation" every time. The business owner doesn't care HOW — they care about the money.</p>
+    </div>
+    <div class="moat-card">
+      <div class="moat-num">02</div>
+      <h4>Own OC / Newport Beach First</h4>
+      <p>Don't go national on day one. Dominate your local market. Monthly meetups, local case studies, referral density. When a dentist in Irvine asks a chiropractor in Costa Mesa and they both say ViralityX — that's a moat no SaaS can touch from SF.</p>
+    </div>
+    <div class="moat-card">
+      <div class="moat-num">03</div>
+      <h4>Niche Wrapping > Generic Tools</h4>
+      <p>Same engine, different skin. The review engine for dentists says "patients" and "cleanings." For HVAC it says "homeowners" and "service calls." The business owner sees software that already speaks their language. That's vertical SaaS.</p>
+    </div>
+    <div class="moat-card">
+      <div class="moat-num">04</div>
+      <h4>Content as Distribution</h4>
+      <p>Become THE voice for AI growth in your niche. Short-form content showing real results. "We recovered $12K from this dentist's dead patient list." Screenshots, numbers, proof. The content IS the marketing.</p>
+    </div>
+    <div class="moat-card">
+      <div class="moat-num">05</div>
+      <h4>Client Builds = SaaS R&D</h4>
+      <p>Every agency client is a beta tester you're getting PAID to learn from. Don't build SaaS in a vacuum. Build for clients, prove it works, extract the product from what's proven. The agency funds everything.</p>
+    </div>
+    <div class="moat-card">
+      <div class="moat-num">06</div>
+      <h4>The Bundle Play</h4>
+      <p>Tier 2 products are gateway drugs. Someone buys the $97 review engine, sees results, upgrades to Speed-to-Lead, then Revenue Recovery. Before they know it they're on the $497 AI Front Office bundle. Land and expand.</p>
+    </div>
+  </div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:20px">
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:12px">The Competitive Landscape — Why Marketing Wins</h3>
+    <p style="font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:16px">The Exploding Topics data from March 31, 2026 confirmed: "AI Agent" search volume is at 368K with +99x growth. The market is exploding — which means competition is flooding in. ServiceAgent, Avoca, Dialzara, and dozens more already serve HVAC/plumbing with AI voice agents. The tech is not the differentiator anymore.</p>
+    <p style="font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:16px">What IS the differentiator: vertical positioning (software that speaks their industry language), outcome-based pricing (pay for results, not features), local authority (OC domination), and the bundle strategy (single tools → full system). Nobody else is combining all four.</p>
+    <p style="font-size:13px;color:var(--accent2);line-height:1.8;font-weight:600">Key market stat: Vertical SaaS is growing 2-3x faster than horizontal SaaS. The next great software companies will be vertical. — Journeybee, 2026</p>
+  </div>
+</div>
+<!-- ===== TAB 3: NICHE SCORING ===== -->
+<div id="niches" class="tab-content">
+  <div class="sh">
+    <div><h2>Niche Scoring</h2><p>Dual scoring system — Agency (7 signals /35) and SaaS (10 signals /50). Let the data tell you where to go.</p></div>
+    <div class="sh-sub">14 niches scored</div>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>SaaS READY (40+)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--yellow)"></div>SaaS VIABLE (30-39)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div>SaaS RISKY (25-29)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>SaaS SKIP (&lt;25)</div>
+  </div>
+  <div class="niche-grid" id="nicheGrid"></div>
+</div>
+<!-- ===== TAB 4: ROADMAP ===== -->
+<div id="roadmap" class="tab-content">
+  <div class="sh">
+    <div><h2>Roadmap</h2><p>What gets built when. Agency is the engine. SaaS is built alongside, not instead of.</p></div>
+  </div>
+  <div class="roadmap">
+    <div class="rm-item">
+      <div class="rm-dot" style="background:var(--green)">1</div>
+      <h4>Weeks 1-2: Ship Tier 2 Products</h4>
+      <div class="rm-time">April 1 - April 14, 2026</div>
+      <p>Fastest to market. Build the Review Engine and Speed-to-Lead. Get them live with Stripe. Landing pages up. Offer to existing clients (Victor, Ameer, Jaberial) as beta testers. Get the first case studies.</p>
+      <div class="rm-tasks">
+        <span class="rm-task">Nikki: Review Engine SMS flows</span>
+        <span class="rm-task">Nikki: Speed-to-Lead AI convo</span>
+        <span class="rm-task">Daniel: Landing pages + Stripe</span>
+        <span class="rm-task">Daniel: Beta outreach to clients</span>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot" style="background:var(--yellow)">2</div>
+      <h4>Weeks 3-6: Build Tier 1 Products</h4>
+      <div class="rm-time">April 15 - May 12, 2026</div>
+      <p>Revenue Recovery Agent and Profit Pulse. These are the premium play — higher price, harder to replicate. Build from the GHL data in your existing client accounts. Test reactivation campaigns on real customer lists.</p>
+      <div class="rm-tasks">
+        <span class="rm-task">Nikki: Customer segmentation engine</span>
+        <span class="rm-task">Nikki: Reactivation AI sequences</span>
+        <span class="rm-task">Nikki: Profit Pulse report template</span>
+        <span class="rm-task">Daniel: Test on Ameer + Victor accounts</span>
+        <span class="rm-task">Daniel: Price testing + positioning</span>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot" style="background:var(--purple)">3</div>
+      <h4>Weeks 3-12: Competitor Intelligence (Background)</h4>
+      <div class="rm-time">April 15 - June 23, 2026</div>
+      <p>Nikki's 20% project. Research public data APIs (GBP, Google Ads Transparency). Build scraping + analysis engine. MVP ready by late June. Beta test with OC agency clients.</p>
+      <div class="rm-tasks">
+        <span class="rm-task">Nikki: Data source research</span>
+        <span class="rm-task">Nikki: Scraping engine MVP</span>
+        <span class="rm-task">Nikki: AI analysis layer</span>
+        <span class="rm-task">Daniel: Beta test with 5 clients</span>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot" style="background:var(--gold)">4</div>
+      <h4>Month 3: Bundle Launch</h4>
+      <div class="rm-time">July 2026</div>
+      <p>All 4 core products proven individually. Bundle as "The AI Front Office" at $497/mo. Launch to the niche that performed best in months 1-2. Content + case studies + ads driving to the bundle.</p>
+      <div class="rm-tasks">
+        <span class="rm-task">Bundle landing page</span>
+        <span class="rm-task">Case study content</span>
+        <span class="rm-task">Niche-specific wrapping</span>
+        <span class="rm-task">Paid ads to winning niche</span>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot" style="background:var(--accent2)">5</div>
+      <h4>Month 4+: Scale the Winner</h4>
+      <div class="rm-time">August 2026+</div>
+      <p>Data tells you which niche converts best, pays most, churns least. Go all in. National marketing to that one niche. Competitor Intelligence launches as the premium add-on. Target: $50K+ MRR by October.</p>
+      <div class="rm-tasks">
+        <span class="rm-task">National niche campaign</span>
+        <span class="rm-task">Competitor Intel launch</span>
+        <span class="rm-task">Referral program</span>
+        <span class="rm-task">Target: $50K+ MRR</span>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot" style="background:var(--sage)">6</div>
+      <h4>Month 4+: Agency Partner Program SaaS (T4 Backlog)</h4>
+      <div class="rm-time">August 2026 — revisit</div>
+      <p>After ViralityX's internal partner program has 90 days of live usage (commissions paid, disputes resolved, edge cases surfaced), productize it. Top-scoring candidate at 33/35. Early customer targets: Tariq/My Credit Scrub (post-close), Anthony/Amplified, any agency in partner network.</p>
+      <div class="rm-tasks">
+        <span class="rm-task">90-day internal dogfooding</span>
+        <span class="rm-task">Multi-tenancy + login</span>
+        <span class="rm-task">Stripe commission payouts</span>
+        <span class="rm-task">Beta with 10 agencies</span>
+      </div>
+    </div>
+  </div>
+  <!-- PARALLEL TRACK -->
+  <div style="background:var(--bg2);border:1px solid var(--gold-border);border-radius:var(--radius);padding:24px">
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;color:var(--gold)">Parallel Track: ViralityX Agency (Never Stops)</h3>
+    <p style="font-size:13px;color:var(--text2);line-height:1.8">The agency runs every single day in parallel. Close OC clients. Build systems. Collect retainers. Every client build is SaaS R&D you're getting paid for. Target: 5-10 agency clients at $1,500-3,000/mo = $15-30K/mo agency revenue while SaaS ramps. The agency keeps the lights on. The SaaS builds the empire. <strong style="color:var(--green)">Hospitality vertical added April 2026 — Elijah cohort (3 Ghana resorts) is pipeline #1 at Scale tier.</strong></p>
+  </div>
+</div>
+<!-- ===== TAB 5: CLIENT PROOF ===== -->
+<div id="proof" class="tab-content">
+  <div class="sh">
+    <div><h2>Client Proof → SaaS Prototypes</h2><p>Every agency client is a SaaS prototype you got paid to build.</p></div>
+  </div>
+  <div class="proof-grid">
+    <div class="proof-card">
+      <div class="proof-card-header">
+        <div class="proof-avatar" style="background:linear-gradient(135deg,#6c5ce7,#a855f7)">VG</div>
+        <div><h4>Victor Garcia</h4><div class="proof-biz">Bridge PTP — PT / Sports Performance · Miami</div></div>
+      </div>
+      <p>GHL sub-account, Jane EMR integration, booking flows, lead capture funnels, patient automations, follow-up sequences. $10K phased, $2,500 paid.</p>
+      <div class="proof-saas">Reusable: Booking flows, follow-up sequences, reactivation logic, review requests</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-card-header">
+        <div class="proof-avatar" style="background:linear-gradient(135deg,#00b894,#00cec9)">AM</div>
+        <div><h4>Ameer</h4><div class="proof-biz">Coral Reef Private Medical · Huntington Beach</div></div>
+      </div>
+      <p>GHL sub-account, Phase 2 automations, patient intake, appointment management, review generation. $500/mo MRR active.</p>
+      <div class="proof-saas">Reusable: Patient reactivation, intake flows, appointment reminders, review engine</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-card-header">
+        <div class="proof-avatar" style="background:linear-gradient(135deg,#fd79a8,#e17055)">RW</div>
+        <div><h4>Raphael / Temu</h4><div class="proof-biz">Enterprise Temu Seller Ops</div></div>
+      </div>
+      <p>Temu Sales+ CRM — order management, lead tracking, analytics dashboard. 2 main features working. In test with Temu; pivot to standalone Marketplace Seller SaaS if declined.</p>
+      <div class="proof-saas">Reusable: CRM core, analytics dashboard, seller workflow templates</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-card-header">
+        <div class="proof-avatar" style="background:linear-gradient(135deg,#ffd700,#f39c12)">PN</div>
+        <div><h4>Paul Natividad</h4><div class="proof-biz">Carpe Diem Club — Membership · Newport Beach</div></div>
+      </div>
+      <p>Discovery complete — membership management, event booking, member communications scoped. $5-10K+ Scale tier whale. Last SMS sent.</p>
+      <div class="proof-saas">Reusable: Membership portal, event mgmt, automated communications</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-card-header">
+        <div class="proof-avatar" style="background:linear-gradient(135deg,#0984e3,#74b9ff)">JB</div>
+        <div><h4>Jaberial</h4><div class="proof-biz">Pacific Property Home Inspections · SoCal</div></div>
+      </div>
+      <p>Website, Spectora/GHL integration, booking automations, lead capture, review requests. $200/mo MRR active.</p>
+      <div class="proof-saas">Reusable: Spectora integration, booking flow, follow-up, review engine</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-card-header">
+        <div class="proof-avatar" style="background:linear-gradient(135deg,#e040fb,#6c5ce7)">FC</div>
+        <div><h4>Francesca</h4><div class="proof-biz">The Well & Wild 2.0 · Health & wellness brand</div></div>
+      </div>
+      <p>$2,500 setup paid, first mockup completed, revisions in progress. Upsell target for $500/mo MRR at launch.</p>
+      <div class="proof-saas">Reusable: Wellness/lifestyle business template, booking, content flows</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-card-header">
+        <div class="proof-avatar" style="background:linear-gradient(135deg,#ff922b,#ff6b6b)">AW</div>
+        <div><h4>Anthony · W's Barber Shop</h4><div class="proof-biz">Barber / Beauty</div></div>
+      </div>
+      <p>Website + booking + AI chatbot live. $320/mo MRR active. First repeating barber/beauty niche case study.</p>
+      <div class="proof-saas">Reusable: Booking system, review engine, barber/beauty niche wrap, chat widget</div>
+    </div>
+    <div class="proof-card" style="border-color:rgba(139,163,116,0.3)">
+      <div class="proof-card-header">
+        <div class="proof-avatar" style="background:linear-gradient(135deg,#8ba374,#5d8c52)">EM</div>
+        <div><h4>Elijah Mukarram · Ghana Cohort</h4><div class="proof-biz">3 boutique resorts · Accra + Cape Coast + Elmina</div></div>
+      </div>
+      <p>Proposal Thu Apr 24. Scale tier $15K + $4.5K/mo phased, $2,500 down. Voice agent + direct booking + review + reactivation + tour itinerary AI. Tariq referral. Senegal expansion path.</p>
+      <div class="proof-saas">Reusable: Hospitality stack — voice, direct-booking, CloudBed layer, tour AI, multi-property ops</div>
+    </div>
+    <div class="proof-card" style="border-color:rgba(255,146,43,0.3)">
+      <div class="proof-card-header">
+        <div class="proof-avatar" style="background:linear-gradient(135deg,#ff922b,#ffc107)">AA</div>
+        <div><h4>Anthony · Amplified Group</h4><div class="proof-biz">Turnkey DSCR rentals · Houston investor funnel</div></div>
+      </div>
+      <p>$2,500 setup + 10% revshare. Restructure targeted Option C ($2,500 + $500/mo + 10%). Call Fri Apr 24.</p>
+      <div class="proof-saas">Reusable: Investor acquisition funnel, rev share attribution, real estate niche wrap</div>
+    </div>
+  </div>
+</div>
+</div><!-- end main -->
+<script>
+function switchTab(id){
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>{if(t.getAttribute('onclick')?.includes("'"+id+"'"))t.classList.add('active')});
+}
+const saasSignals=['Pain','Pay Monthly','Market Size','Self-Serve','Measurable','Low Churn','Discoverability','Template Reuse','Virality','Moat'];
+const agencySignals=['Pain','Budget','Speed','Results','Referral','Partner','Template'];
+const niches=[
+  {name:"Hospitality / Boutique Resorts",market:"~100K+ boutique properties globally",agency:[5,4,3,5,5,5,5],saas:[5,4,3,2,5,4,3,4,3,3]},
+  {name:"HVAC / Plumbing",market:"120K+ businesses",agency:[5,5,4,5,4,3,2],saas:[5,4,3,3,5,4,4,3,4,3]},
+  {name:"Chiropractors / PT",market:"74K+ practices",agency:[4,4,4,4,4,3,3],saas:[4,4,3,3,4,4,3,4,4,3]},
+  {name:"Legal (PI / Family)",market:"60K+ firms",agency:[5,5,3,4,3,3,2],saas:[5,5,2,2,4,4,3,3,3,3]},
+  {name:"E-Commerce Sellers",market:"3M+ sellers",agency:null,saas:[3,2,5,5,4,2,5,3,3,2]},
+  {name:"Barber / Beauty",market:"1M+ shops",agency:[3,3,5,3,4,3,3],saas:[3,2,5,4,3,2,4,4,4,2]},
+  {name:"Real Estate Agents",market:"1.5M+ agents",agency:[4,4,3,3,4,3,3],saas:[4,3,5,4,3,2,5,3,3,1]},
+  {name:"Medical / Dental",market:"178K+ practices",agency:[4,4,2,3,3,3,2],saas:[4,5,4,2,3,5,3,2,3,2]},
+  {name:"Roofing / General",market:"110K+ contractors",agency:[4,4,4,4,3,3,2],saas:[4,4,3,2,4,3,3,3,3,3]},
+  {name:"Fitness / Personal Training",market:"728K+ businesses",agency:[3,3,4,3,3,3,3],saas:[3,2,4,4,3,2,5,3,4,2]},
+  {name:"Home Services / Inspectors",market:"31K inspectors",agency:[3,3,4,4,3,3,3],saas:[3,3,1,3,4,3,3,4,3,4]},
+  {name:"Auto Repair / Detailing",market:"~160K+ shops",agency:[3,3,4,4,3,3,2],saas:[3,3,3,3,3,3,3,3,3,3]},
+  {name:"Drone Services",market:"$4.1B market",agency:[2,2,3,3,2,2,2],saas:[2,3,2,3,3,3,3,2,3,4]},
+  {name:"Food / Events",market:"Fragmented",agency:[2,2,3,2,3,2,2],saas:[2,2,3,3,2,2,3,2,2,3]},
+];
+function gc(s,m){const p=s/m;return p>=0.8?'var(--green)':p>=0.6?'var(--yellow)':p>=0.5?'var(--orange)':'var(--red)'}
+function stier(s){return s>=40?['SaaS READY','badge-green']:s>=30?['SaaS VIABLE','badge-yellow']:s>=25?['SaaS RISKY','badge-orange']:['SaaS SKIP','badge-red']}
+function atier(s){return s>=25?['GRADUATE','badge-green']:s>=20?['PROMISING','badge-yellow']:s>=16?['TESTING','badge-red']:['SKIP','badge-gray']}
+const grid=document.getElementById('nicheGrid');
+niches.forEach(n=>{
+  const st=n.saas.reduce((a,b)=>a+b,0);
+  const at=n.agency?n.agency.reduce((a,b)=>a+b,0):null;
+  const [stLabel,stBadge]=stier(st);
+  const [atLabel,atBadge]=at?atier(at):['N/A','badge-gray'];
+  let saasBars='';
+  n.saas.forEach((s,i)=>{
+    const c=s>=4?'var(--green)':s>=3?'var(--yellow)':'var(--red)';
+    saasBars+=`<div class="nc-bar-row"><span class="nc-bar-label">${saasSignals[i]}</span><div class="nc-bar"><div class="nc-bar-fill" style="width:${s*20}%;background:${c}"></div></div><span class="nc-bar-val" style="color:${c}">${s}</span></div>`;
+  });
+  let agencyBars='';
+  if(n.agency){
+    n.agency.forEach((s,i)=>{
+      const c=s>=4?'var(--green)':s>=3?'var(--yellow)':'var(--red)';
+      agencyBars+=`<div class="nc-bar-row"><span class="nc-bar-label">${agencySignals[i]}</span><div class="nc-bar"><div class="nc-bar-fill" style="width:${s*20}%;background:${c}"></div></div><span class="nc-bar-val" style="color:${c}">${s}</span></div>`;
+    });
+  }
+  grid.innerHTML+=`
+    <div class="niche-card">
+      <div class="nc-header"><h4>${n.name}</h4><span style="font-size:11px;color:var(--text3)">${n.market}</span></div>
+      <div class="nc-scores">
+        <div class="nc-score"><div class="nc-label">SaaS Score</div><div class="nc-val" style="color:${gc(st,50)}">${st}<span style="font-size:11px;color:var(--text3)">/50</span></div><span class="badge ${stBadge}" style="font-size:9px;margin-top:4px">${stLabel}</span></div>
+        <div class="nc-score"><div class="nc-label">Agency Score</div><div class="nc-val" style="color:${at?gc(at,35):'var(--text3)'}">${at||'N/A'}<span style="font-size:11px;color:var(--text3)">${at?'/35':''}</span></div>${at?`<span class="badge ${atBadge}" style="font-size:9px;margin-top:4px">${atLabel}</span>`:''}</div>
+      </div>
+      <div class="nc-section-label">SaaS Signals</div>
+      ${saasBars}
+      ${n.agency?`<div class="nc-section-label" style="margin-top:12px">Agency Signals</div>${agencyBars}`:''}
+    </div>`;
+});
+</script>
+</body>
+</html>
